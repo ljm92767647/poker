@@ -69,7 +69,7 @@ small{font-size:.84em}b,strong{font-weight:750}
 .cards{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .board{justify-content:center;margin:16px 0 11px;flex-wrap:nowrap}
 .card{display:inline-flex;align-items:center;justify-content:center;gap:1px;flex:0 0 auto;min-width:37px;height:47px;padding:4px;background:#fce9d6;border:1px solid #e6baa0;border-radius:6px;color:#252b26;font-weight:800;font-size:1.07rem;white-space:nowrap;line-height:1.2;font-variant-numeric:tabular-nums}
-.card.red{color:#4e7350}.card.blank{border:1px dashed #9ba99c;background:#3b453b;color:#b7c5b8}.card.mini{min-width:27px;height:32px;font-size:.78rem;padding:2px 3px}
+.card:not(.blank),.guide-card {background:#f8f6ee;color:#101010}.card.red,.guide-card.red {color:#b21f34}.card.blank{border:1px dashed #9ba99c;background:#3b453b;color:#b7c5b8}.card.mini{min-width:27px;height:32px;font-size:.78rem;padding:2px 3px}
 .seats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .seat{display:flex;justify-content:space-between;align-items:center;gap:3px;border:1px solid #606c60;padding:7px;background:#323a32;border-radius:7px;font-size:.76rem;color:#efd6de;white-space:nowrap}.seat strong{color:var(--accent);font-size:.83rem}.seat.folded{color:#a3aca4;border-color:#4c574d}.seat.active{border-color:#e7ac8b}.seat.active strong{color:#fff0e1}
 .hero-hand{display:flex;gap:9px;align-items:center;justify-content:center;margin-top:13px;color:#d9e1d9;font-size:.86rem}
@@ -419,7 +419,20 @@ summary::marker {color:var(--mint)}
 .guide-rank small,.guide-drawer .micro {color:var(--muted);font-size:.83rem}
 .guide-cards {display:flex;gap:5px;margin:7px 0 3px}
 .guide-card {display:inline-block;background:#eff1e7;color:#20291f;border-radius:4px;padding:4px 7px;font-size:1rem;font-weight:750;white-space:nowrap}
-.guide-card.red {color:#962e3a}
+.guide-card.red {color:#b21f34}
+.deck-grid [data-eq-card] {background:#f8f6ee;color:#101010;border-color:#d1cdbc}
+.deck-grid [data-eq-card].red {color:#b21f34}
+.deck-grid [data-eq-card][aria-pressed=true] {background:#f6f9dd;border-color:var(--mint);box-shadow:inset 0 0 0 2px #607d37}
+.post-combo-cards {display:inline-flex;gap:3px;white-space:nowrap;vertical-align:middle}
+.post-combo-cards .card {margin-block:2px}
+.post-price-line {display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+.post-price-line strong {font-size:1.25rem;color:var(--mint)}
+.post-range-mode {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-top:10px}
+.post-range-mode strong {color:var(--mint)}
+#post-range-progress {margin-top:5px}
+#post-action-wrap {margin-top:10px;max-width:280px}
+.postflop-fields > label small {display:block}
+
 .guide-drawer .micro {margin-top:15px}
 .footer {margin-top:27px}
 @media(max-width:620px) {
@@ -470,10 +483,10 @@ summary::marker {color:var(--mint)}
       <h3>팟과 베팅</h3>
       <div class="postflop-fields">
         <label>이번 단계 시작 전에 모인 칩<input type="number" id="post-base" min="0" max="1000000000000" step="any" value="100" inputmode="decimal"></label>
-        <label><span id="post-amount-label">플랍에서 콜할 금액</span> <small>체크는 0</small><input type="number" id="post-amount" min="0" max="1000000000" step="any" value="0" inputmode="decimal"></label>
-        <label>상대 인원<select id="post-opponents"><option value="1" selected>1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option></select></label>
+        <label><span id="post-amount-label">플랍에서 콜할 금액</span> <small>체크는 0</small><input type="number" id="post-amount" min="0" max="1000000000" step="any" value="50" inputmode="decimal"></label>
+        <label>상대 인원<select id="post-opponents"><option value="1">1명</option><option value="2" selected>2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option></select></label>
       </div>
-      <label id="post-turn-action-wrap" hidden>턴에서 한 행동<select id="post-action"><option value="bet" selected>내가 베팅</option><option value="call">상대 베팅에 콜 검토</option></select></label>
+      <label id="post-action-wrap">이번 단계의 베팅<select id="post-action"><option value="call" selected>상대가 베팅</option><option value="bet">내가 베팅</option></select></label>
       <p id="post-carry" class="fine" role="status" hidden></p>
       <details id="post-previous-turn" hidden>
         <summary>이전 턴의 베팅 기록</summary>
@@ -497,11 +510,11 @@ summary::marker {color:var(--mint)}
       <details class="post-model-note">
         <summary>이 계산에 사용한 상대 패와 가정</summary>
         <ul class="fine post-model-list">
-          <li><b>플랍.</b> 6인 버튼 GTO 예시의 레이즈·혼합 칸으로 시작해, 공용 카드와 숫자가 맞는 패, 포켓 페어, 완성됐거나 한 장이 필요한 플러시·스트레이트를 남겨요. <button type="button" class="glossary-term" data-glossary="backdoor">백도어</button>만 있는 패는 빼요. <button type="button" class="glossary-term" data-glossary="top-pair">탑페어</button>·<button type="button" class="glossary-term" data-glossary="overpair">오버페어</button>와 그보다 강한 완성패는 강한 완성패 색, 플러시·스트레이트를 한 장으로 완성하는 후보가 8장 이상이면 강한 드로우 색을 써요. 실제 범위는 자리, 앞선 행동, 상대의 성향에 따라 달라져요.</li>
-          <li><b>턴.</b> 상대가 한 명이고 내가 먼저 돈을 걸었을 때만 상대 콜 후보를 좁혀요. 상대가 먼저 걸었거나 여러 명이면 플랍 후보 범위를 유지해요. 강한 족보의 에퀴티가 공개 범위 상대로 65% 이상이면 공격 후보예요. 턴 한 장 때문에 새로 강해졌다면 같은 공격 후보라도 색을 다르게 표시해요. 완성 후보가 8장 이상인 드로우도 표시하되, 콜 기준 미달이면 미달 색을 먼저 써요. 드로우 색은 족보가 완성되는 카드 수를 기준으로 해요. 완성해도 상대에게 질 수 있어요.</li>
-          <li><b>리버.</b> 적용 가능한 이전 턴 기록과 여전히 가능한 카드를 사용해요. 패가 처음 강해진 시점을 표시해요. 마지막 한 장으로 새롭게 투페어 이상으로 올라가고 공개 범위 상대 에퀴티가 85% 이상이면 레이즈 후보 색을 써요. 65%와 85%는 연습용 기준이에요.</li>
+          <li><b>시작 범위.</b> GTO 기반은 6인 버튼 GTO 예시의 레이즈·혼합 패에서, 전체 패 기반은 모든 시작 조합에서 출발해요. 두 모드 모두 내 카드와 보드를 빼고, 플랍에 페어·완성 족보·한 장 드로우로 이어진 패를 남겨요. 순수 블러프나 <button type="button" class="glossary-term" data-glossary="backdoor">백도어</button>만 있는 패는 빠질 수 있어요.</li>
+          <li><b>플랍·턴.</b> 공용 카드만으로 만들어진 족보와 상대 패가 실제로 만든 족보를 구분해요. 보드만 아는 입장에서 같은 시작 범위의 후보와 1대1로 비교해, 강한 완성패가 65% 이상이면 베팅 후보로, 한 장 완성 후보가 8장 이상이고 비교 에퀴티가 35%와 콜 기준을 모두 충족하면 드로우 후보로 표시해요. 플랍의 비교값은 표본 추정이에요.</li>
+          <li><b>리버.</b> 지금도 강한 완성패라면 강해진 시점을 표시해요. 마지막 카드가 투페어 이상의 족보를 실질적으로 높였고 비교 에퀴티가 85% 이상이면 따로 표시해요. 상대 한 명에게 내가 건 이전 턴 베팅에서 콜 기준에 미달한 조합은 리버 후보에서 빠져요.</li>
         </ul>
-        <p class="fine">새 베팅 금액을 참가자 모두가 내고 추가 베팅 없이 리버까지 본다고 가정해요. 폴드한 사람, 이전에 같은 단계에서 이미 낸 칩, 사이드 팟은 따로 입력하는 구조가 필요해요.</p>
+        <p class="fine">내가 상대 한 명에게 베팅했다면 상대의 비교 에퀴티를 팟 오즈와 대조해 ‘콜 기준 충족/미달’을 표시해요. 상대가 먼저 베팅했거나 다인전이면 1대1 수치로 콜을 단정하지 않아요. 베팅 후보 색은 보드와 패의 강도를 기준으로 한 연습용 분류예요. 상대가 어떤 패로 콜하는지, 폴드하는지, 이후 칩을 더 넣는지까지 계산하는 솔버 전략은 아니에요.</p>
       </details>
     </div>
   </article>
@@ -549,6 +562,11 @@ summary::marker {color:var(--mint)}
   </dialog>
   <dialog id="post-range-dialog" aria-labelledby="post-range-title">
     <div class="picker-top"><h3 id="post-range-title">자동으로 고른 상대 패</h3><button type="button" class="secondary" id="post-range-close">닫기</button></div>
+    <div class="post-range-mode">
+      <strong id="post-range-mode"></strong>
+      <button type="button" class="secondary" id="post-range-switch">전체 패 기반으로 전환</button>
+    </div>
+    <p id="post-range-progress" class="fine" role="status" hidden></p>
     <p id="post-range-status" class="fine"></p>
     <div id="post-range-board" class="post-modal-board" aria-label="현재 공용 카드"></div>
     <div class="range-notation" aria-label="카드 무늬 표기"><span>S = 같은 무늬</span><span>O = 다른 무늬</span></div><div id="post-range-legend" class="post-range-legend" aria-label="패 분류 색상"></div>
@@ -578,7 +596,7 @@ summary::marker {color:var(--mint)}
   <p><b><button type="button" class="glossary-term" data-glossary="outs">아웃츠</button>는 내가 기다리는 카드 수</b>예요. <b>에퀴티는 끝까지 열었을 때의 평균 팟 지분</b>이에요. 내 플러시가 완성돼도 상대 풀하우스에 질 수 있고, 플러시를 놓쳐도 에이스 한 장으로 이길 수 있어요. 계산기는 가능한 상대 패와 보드를 직접 비교해요.</p>
   <div class="lesson-progress"><div><strong>보이는 카드부터 뺌</strong><p>내 카드만 알고 상대는 모르면 플랍 47장, 턴 46장, 리버 45장이 미확인이에요. 상대가 여럿이어도 아직 모르는 카드는 여기서 미리 빼지 않아요.</p></div><div><strong>상대 카드까지 배정</strong><p>상대의 패를 하나씩 놓아본 뒤 해당 패를 덱에서 빼요. 모두의 패가 정해지면 52 − 공용 카드 수 − 2×참가자 수가 추가 보드 후보예요.</p></div><div><strong>팟 몫을 모두 더해 나눔</strong><p>단독 승리 1, 둘이 공동 1위 ½, 셋이 공동 1위 ⅓을 더해요. 내가 진 판은 0을 더해요. 합을 전체 경우 수로 나누면 에퀴티예요.</p></div></div>
   <details><summary>단계·참가자 수별 정확한 분모</summary><p>모두의 카드가 정해진 경우예요. 각 칸은 ‘남은 카드 수 · 완성 보드 수’이고, 참가자는 나를 포함해요. 플랍은 두 장을 순서 없이 짝짓고, 턴은 한 장씩 비교해요. 리버는 보드가 이미 끝났으니 1개예요.</p><div class="table-scroll" id="eq-denom-table"></div><p>프리플랍 기준 상대 1명과 내 패를 알면 48장 중 5장, <b>1,712,304</b>개 보드예요. 폴드한 사람이나 번 카드는 실제로 공개된 경우에만 알려진 카드가 돼요. 이 계산기에서는 현재 참가자의 카드와 보드를 지정해요.</p><p><b>상대 한 명의 패가 무작위일 때</b>는 아래처럼 상대의 두 장을 먼저 배정해요. 리버에서도 상대 카드를 모르면 배정할 패가 남아 있어요.</p><div class="table-scroll" id="eq-unknown-table"></div></details>
-  <details><summary>상대 카드 두 장은 언제 빼나요? KJ·KK 예시</summary><p>내 A♥ Q♥, 턴 K♥ 8♥ 2♣ 4♠. 상대가 K♠ J♣면 이기는 리버가 하트 9장 + 에이스 3장, <b>12/44 = 27.3%</b>예요. 상대가 K♠ K♦면 2♥와 4♥는 상대 풀하우스를 주니 <b>7/44 = 15.9%</b>예요. 두 상대 조합을 반반 가정하면 <b>(12 + 7) ÷ (44 + 44) = 21.6%</b>예요.</p><p>턴에서 상대 한 명을 완전 무작위로 두면 미확인 46장 중 2장을 고르는 <b>1,035</b>개에, 배정마다 생기는 리버 44장을 곱해 <b>45,540개</b>예요. 상대를 둘 이상 추가하면 같은 카드가 두 사람에게 중복 배정되는 경우를 빼고 계산해요. 가중치를 쓰면 각 결과의 가중 팟 몫을 더해 전체 가중치 합으로 나눠요. 경우가 너무 많으면 유효한 표본을 뽑아 추정해요.</p></details>
+  <details><summary>상대 카드 두 장은 언제 빼나요? KJ·KK 예시</summary><p>내 <span class="card mini red">A♥</span> <span class="card mini red">Q♥</span>, 턴 <span class="card mini red">K♥</span> <span class="card mini red">8♥</span> <span class="card mini">2♣</span> <span class="card mini">4♠</span>. 상대가 <span class="card mini">K♠</span> <span class="card mini">J♣</span>면 이기는 리버가 하트 9장 + 에이스 3장, <b>12/44 = 27.3%</b>예요. 상대가 <span class="card mini">K♠</span> <span class="card mini red">K♦</span>면 <span class="card mini red">2♥</span>와 <span class="card mini red">4♥</span>는 상대 풀하우스를 주니 <b>7/44 = 15.9%</b>예요. 두 상대 조합을 반반 가정하면 <b>(12 + 7) ÷ (44 + 44) = 21.6%</b>예요.</p><p>턴에서 상대 한 명을 완전 무작위로 두면 미확인 46장 중 2장을 고르는 <b>1,035</b>개에, 배정마다 생기는 리버 44장을 곱해 <b>45,540개</b>예요. 상대를 둘 이상 추가하면 같은 카드가 두 사람에게 중복 배정되는 경우를 빼고 계산해요. 가중치를 쓰면 각 결과의 가중 팟 몫을 더해 전체 가중치 합으로 나눠요. 경우가 너무 많으면 유효한 표본을 뽑아 추정해요.</p></details>
 </div>
 
 
@@ -640,7 +658,7 @@ summary::marker {color:var(--mint)}
     <details id="short-overview"><summary>이 조건에서 자리별 원문 범위 보기</summary><div id="short-overview-table" class="table-scroll"></div></details>
 
     <details id="short-audit" hidden><summary>같은 A5o가 왜 한 표에선 폴드, 다른 표에선 콜이었나요?</summary><p><b>가격은 같고, 상대가 올인할 패의 목록이 달랐어요.</b> 두 목록 모두 AA와 AK를 포함해요. 예전 근사표는 원문에 없는 K7o·Q8o도 UTG가 올인하는 패에 넣었어요. 그래서 내 A5o가 이길 경우도 늘어요.</p>
-    <p>내가 <b>BB에서 A♠ 5♥</b>를 들고 있고, UTG가 10BB를 올인했다고 해볼게요. 이미 낸 1BB를 빼면 두 표 모두 <b>9BB를 더 내고 20.5BB를 놓고 겨뤄요.</b> 본전에 필요한 내 팟 몫도 둘 다 <b>43.9%</b>예요.</p>
+    <p>내가 <b>BB에서 <span class="card mini">A♠</span> <span class="card mini red">5♥</span></b>를 들고 있고, UTG가 10BB를 올인했다고 해볼게요. 이미 낸 1BB를 빼면 두 표 모두 <b>9BB를 더 내고 20.5BB를 놓고 겨뤄요.</b> 본전에 필요한 내 팟 몫도 둘 다 <b>43.9%</b>예요.</p>
     <div class="table-scroll"><table><thead><tr><th>상대가 어떤 패로 올인한다는 가정이었나요?</th><th>그 가정에서 A5o를 들었다면</th></tr></thead><tbody><tr><td><b>원문</b> · UTG가 시작 패의 약 18%만 밀어요. 상대 범위가 좁고 강해요.</td><td>A5o 추정 에퀴티 약 <b>40.2%</b> · 폴드<br>전체 콜 범위는 19.0%</td></tr><tr><td><b>예전 근사표</b> · UTG가 시작 패의 약 67%를 밀어요. 낮은 패도 많이 들어와요.</td><td>A5o 추정 에퀴티 약 <b>53.7%</b> · 콜<br>전체 콜 범위는 44.8%</td></tr></tbody></table></div>
     <p>똑같은 A5o라도 <b>상대가 강한 패만 낸다고 보느냐, 약한 패도 많이 낸다고 보느냐</b>에 따라 이길 몫이 달라져요. 지금 위 격자는 이 조건에서 <b>Poker Skill 원문 기준 19.0%</b>를 보여줘요. 19.0%는 콜 목록에 들어가는 시작 패의 비중이에요. 표의 40.2%와 53.7%는 무늬를 평균 낸 매치업 데이터로 계산한 예시예요.</p></details>
 
@@ -2887,6 +2905,9 @@ function postflopSummary(rows) {
 }
 
 const postflopSeed=chartSet(chartData.gto.open+','+chartData.gto.mix);
+const postRangeModes={gto:'GTO 기반',all:'전체 패 기반'};
+const postRangeIncludes=(hand,mode)=>mode==='all'||postflopSeed.has(hand);
+const postStageDefaults={base:'100',amount:'50',action:'call'};
 const postStages={3:'플랍',4:'턴',5:'리버'};
 const postColors={
   newRaise:'#91431f',
@@ -2901,14 +2922,14 @@ const postLabels={
   flopMade:['플랍 강한 완성패 · 베팅 후보',postColors.value],
   flopDraw:['플랍 강한 드로우 · 베팅 후보',postColors.draw],
   turnDraw:['턴 강한 드로우 · 베팅 후보',postColors.draw],
-  fold:['턴 콜 기준 미달',postColors.weak],
-  call:['턴 콜 기준 충족',postColors.continue],
+  fold:['콜 기준 미달',postColors.weak],
+  call:['콜 기준 충족',postColors.continue],
   raise:['턴 공격 후보',postColors.value],
   turnNew:['턴 한 장으로 강해진 공격 후보',postColors.newRaise],
   flop:['플랍부터 강함',postColors.value],
   turn:['턴에서 강해짐',postColors.improved],
   river:['리버에서 강해짐',postColors.draw],
-  riverRaise:['리버 한 장으로 강해진 레이즈 후보',postColors.newRaise],
+  riverRaise:['리버에 새로 강해진 완성패',postColors.newRaise],
   other:['강한 패 기준 아래',postColors.weak]
 };
 function postFlopLink(board,a,b,hero) {
@@ -2917,10 +2938,12 @@ function postFlopLink(board,a,b,hero) {
   if(ranks.has(a>>2)||ranks.has(b>>2))reasons.push('공용 카드와 숫자가 같음');
   const own=[a,b],visible=new Set([...flop,...own,...hero]);
   const live=deck.filter(card=>!visible.has(card));
-  if(a%4===b%4){
-    const connected=flop.filter(card=>card%4===a%4).length;
-    if(connected===3)reasons.push('플러시');
-    if(connected===2&&live.some(card=>card%4===a%4))reasons.push('플러시까지 한 장');
+  const suitCounts=[0,0,0,0];
+  for(const card of [...flop,a,b])suitCounts[card%4]++;
+  const flushSuit=suitCounts.findIndex(count=>count>=4);
+  if(flushSuit!==-1){
+    if(suitCounts[flushSuit]===5)reasons.push('플러시');
+    else if(live.some(card=>card%4===flushSuit))reasons.push('플러시까지 한 장');
   }
   const flopMask=flop.reduce((mask,card)=>mask|rankBit(card),0);
   const combined=flopMask|rankBit(a)|rankBit(b);
@@ -2937,14 +2960,19 @@ function postFlopLink(board,a,b,hero) {
   }
   return reasons.join(' · ');
 }
+const postCoreRanks=[0,1,2,1,1,5,2,1,1];
+function postCoreScore(part) {
+  return score(part.category,part.values.slice(0,postCoreRanks[part.category]));
+}
 function postStreetStrength(board,a,b) {
-  const score=evaluate(board.concat(a,b)),part=decodeScore(score);
+  const value=evaluate(board.concat(a,b)),part=decodeScore(value);
+  const core=postCoreScore(part);
+  const publicCore=postCoreScore(decodeScore(evaluate(board)));
   const highest=Math.min(...board.map(card=>card>>2));
   const ar=a>>2,br=b>>2;
-  let strong=false;
-  if(part.category>=2)strong=part.category>Math.floor(evaluate(board)/categoryUnit);
-  if(part.category===1)strong=ar===highest||br===highest||(ar===br&&ar<highest);
-  return {name:part.name,tier:part.category,strong,score};
+  const privateTopPair=part.category===1&&(ar===highest||br===highest||(ar===br&&ar<highest));
+  const strong=core>publicCore&&(part.category>=2||privateTopPair);
+  return {name:part.name,tier:part.category,strong,score:value,core};
 }
 function postRandomCards(excluded,count,random=Math.random) {
   const available=deck.filter(card=>!excluded.includes(card));
@@ -2954,12 +2982,44 @@ function postRandomCards(excluded,count,random=Math.random) {
   }
   return available.slice(0,count);
 }
-function postReferenceHands(board) {
-  return twoCardCombos.filter(({a,b,hand})=>postflopSeed.has(hand)&&
+function postReferenceHands(board,mode) {
+  return twoCardCombos.filter(({a,b,hand})=>postRangeIncludes(hand,mode)&&
     !board.includes(a)&&!board.includes(b)&&postFlopLink(board,a,b,[]));
 }
-function preparePostRiverReference(board) {
-  return postReferenceHands(board).map(({a,b})=>({a,b,score:evaluate(board.concat(a,b))}));
+function preparePostFlopReference(board,mode) {
+  const hands=postReferenceHands(board,mode);
+  const remaining=hands.map(({a,b})=>deck.filter(card=>!board.includes(card)&&card!==a&&card!==b));
+  let seed=board.reduce((value,card)=>Math.imul(value,53)+card+1,1)>>>0;
+  const randomIndex=count=>{
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    return Math.floor(seed/2**32*count);
+  };
+  if(!hands.length)return [];
+  return Array.from({length:4096},()=>{
+    const index=randomIndex(hands.length),{a,b}=hands[index],pool=remaining[index];
+    const i=randomIndex(pool.length),draw=randomIndex(pool.length-1);
+    const first=pool[i],last=pool[draw>=i?draw+1:draw];
+    const low=Math.min(first,last),high=Math.max(first,last);
+    return {a,b,low,high,score:evaluate(board.concat(a,b,low,high))};
+  });
+}
+function postFlopReferenceEquity(board,samples,a,b) {
+  const values=new Int32Array(52*52);
+  const cards=board.concat(a,b);
+  let count=0,share=0;
+  for(const sample of samples){
+    const {low,high}=sample;
+    if(sample.a===a||sample.a===b||sample.b===a||sample.b===b||low===a||low===b||high===a||high===b)continue;
+    const key=low*52+high;
+    const own=values[key]||(values[key]=evaluate(cards.concat(low,high)));
+    count++;
+    if(own>sample.score)share++;
+    else if(own===sample.score)share+=.5;
+  }
+  return count?share/count:null;
+}
+function preparePostRiverReference(board,mode) {
+  return postReferenceHands(board,mode).map(({a,b})=>({a,b,score:evaluate(board.concat(a,b))}));
 }
 function postRiverReferenceEquity(reference,a,b,score) {
   let count=0,share=0;
@@ -2971,71 +3031,68 @@ function postRiverReferenceEquity(reference,a,b,score) {
   }
   return count?share/count:null;
 }
-function postDrawCompletions(board,a,b,available) {
+function postDrawCompletions(board,a,b,available,tier) {
+  if(tier>=4)return 0;
   const holding=board.concat(a,b);
-  const mask=holding.reduce((value,card)=>value|rankBit(card),0);
-  const alreadyStraight=straightHigh(mask);
+  const boardMask=board.reduce((value,card)=>value|rankBit(card),0);
+  const mask=boardMask|rankBit(a)|rankBit(b);
   const suitCounts=[0,0,0,0];
   for(const card of holding)suitCounts[card%4]++;
   return available.filter(card=>{
     if(card===a||card===b)return false;
     const suit=card%4;
     if(suitCounts[suit]===4&&(a%4===suit||b%4===suit))return true;
-    if(alreadyStraight)return false;
-    const straight=straightHigh(mask|rankBit(card));
-    if(!straight)return false;
-    const publicMask=board.reduce((value,tableCard)=>value|rankBit(tableCard),rankBit(card));
-    return straight>straightHigh(publicMask);
+    const extra=rankBit(card);
+    return straightHigh(mask|extra)>straightHigh(boardMask|extra);
   }).length;
 }
-function postBuildRow(plan,pair,turnReference=null,riverReference=null) {
+function postBuildRow(plan,pair,references,mode) {
   const {a,b,hand}=pair;
-  if(!postflopSeed.has(hand))return null;
+  if(!postRangeIncludes(hand,mode))return null;
   const link=postFlopLink(plan.board,a,b,plan.hero);
   if(!link)return null;
   const result=postflopMatch(plan,pair),size=plan.board.length;
   const stages=Array.from({length:size-2},(_,i)=>postStreetStrength(plan.board.slice(0,i+3),a,b));
-  const referenceEquity=turnReference?postTurnReferenceEquity(turnReference,a,b):null;
   const latest=stages.at(-1);
-  const drawOuts=size<5&&!latest.strong?postDrawCompletions(plan.board,a,b,plan.available):0;
-  const riverImproved=size===5&&latest.strong&&latest.tier>=2&&latest.tier>stages[1].tier;
-  const riverValue=riverImproved&&riverReference?postRiverReferenceEquity(riverReference,a,b,latest.score):null;
-  return {...result,link,stages,referenceEquity,drawOuts,riverValue};
+  const turnEquity=references.turn?postTurnReferenceEquity(references.turn,a,b):null;
+  const referenceEquity=size===3?postFlopReferenceEquity(plan.board,references.flop,a,b):
+    size===4?turnEquity:postRiverReferenceEquity(references.river,a,b,latest.score);
+  const drawOuts=size<5?postDrawCompletions(plan.board,a,b,plan.available,latest.tier):0;
+  return {...result,link,stages,turnEquity,referenceEquity,drawOuts};
 }
-function postTurnDecision(row,amount,threshold) {
-  const equity=row.referenceEquity;
-  if(!amount||equity==null)return 'live';
-  if(equity+1e-12<threshold)return 'fold';
-  if(row.stages[1].strong&&equity>=.65)return 'raise';
-  return 'call';
+function postUsesCallFilter(price) {
+  return price.amount>0&&price.action==='bet'&&price.opponents===1;
 }
-function postUsesTurnFilter(turn) {
-  return turn.amount>0&&turn.action==='bet'&&turn.opponents===1;
+function postMissesCall(equity,price) {
+  return equity!==null&&equity+1e-12<price.threshold;
 }
-function postDisplayRows(rows,size,turn) {
-  const filter=size>3&&postUsesTurnFilter(turn);
+const postGroupOrder={
+  3:['flopMade','flopDraw','call','live','fold'],
+  4:['turnNew','raise','turnDraw','call','live','fold'],
+  5:['riverRaise','flop','turn','river','call','other','fold']
+};
+function postDisplayRows(rows,size,current,turn) {
+  const filter=postUsesCallFilter(current);
   return rows.flatMap(row=>{
-    const turnAction=filter?postTurnDecision(row,turn.amount,turn.threshold):'live';
-    if(size===3){
-      const tag=row.stages[0].strong?'flopMade':row.drawOuts>=8?'flopDraw':'live';
-      return [{row,tag}];
-    }
-    if(size===4){
-      const value=row.stages[1].strong&&row.referenceEquity>=.65;
-      const justImproved=row.stages[1].tier>row.stages[0].tier||!row.stages[0].strong;
-      const tag=turnAction==='fold'?'fold':value?(justImproved?'turnNew':'raise'):row.drawOuts>=8?'turnDraw':turnAction;
-      return [{row,tag}];
-    }
-    if(turnAction==='fold')return [];
-    if(row.riverValue>=.85)return [{row,tag:'riverRaise'}];
-    const stage=row.stages.findIndex(info=>info.strong);
-    return [{row,tag:['flop','turn','river'][stage]||'other'}];
+    if(size===5&&postUsesCallFilter(turn)&&postMissesCall(row.turnEquity,turn))return [];
+    if(filter&&postMissesCall(row.referenceEquity,current))return [{row,tag:'fold'}];
+    const latest=row.stages.at(-1),previous=row.stages.at(-2);
+    const value=latest.strong&&row.referenceEquity>=(size===5?.85:.65);
+    const improved=previous&&(!previous.strong||latest.core>previous.core);
+    const draw=row.drawOuts>=8&&row.referenceEquity>=Math.max(.35,current.threshold);
+    const neutral=filter&&row.referenceEquity!==null?'call':'live';
+    if(size===3)return [{row,tag:value?'flopMade':draw?'flopDraw':neutral}];
+    if(size===4)return [{row,tag:value?(improved?'turnNew':'raise'):draw?'turnDraw':neutral}];
+    if(!value)return [{row,tag:neutral==='call'?'call':'other'}];
+    if(improved&&latest.tier>=2)return [{row,tag:'riverRaise'}];
+    const stage=row.stages.findIndex(info=>info.strong&&info.core===latest.core);
+    return [{row,tag:['flop','turn','river'][stage]||'river'}];
   });
 }
 // Turn classification uses a public-board reference range for the bettor.
-function preparePostTurnReference(board) {
+function preparePostTurnReference(board,mode) {
   const cards=deck.filter(card=>!board.includes(card));
-  const hands=postReferenceHands(board);
+  const hands=postReferenceHands(board,mode);
   const scoreByRiver=cards.map(card=>{
     const scores=hands.map(({a,b})=>a===card||b===card?-1:evaluate(board.concat(a,b,card)));
     return {card,scores};
@@ -3112,8 +3169,8 @@ function postSingle(rows) {
 }
 
 
-const postflop={hero:[],board:[],street:3,turnRecord:null,rows:null,plan:null,cache:new Map(),lastMetrics:null,job:0,gridHand:null,rangeSelection:null};
-const postAmounts={3:{base:'100',amount:'0'},4:{base:'100',amount:'0'},5:{base:'100',amount:'0'}};
+const postflop={hero:[],board:[],street:3,rangeMode:'gto',turnRecord:null,rows:null,plan:null,cache:new Map(),lastMetrics:null,job:0,gridHand:null,rangeSelection:null};
+const postAmounts={3:{...postStageDefaults},4:{...postStageDefaults},5:{...postStageDefaults}};
 
 function paintPostCards() {
   const size=postflop.board.length;
@@ -3121,7 +3178,6 @@ function paintPostCards() {
   $('#post-board').innerHTML=cardSlots(postflop.board,Math.max(3,size));
   $('#post-stage-label').textContent=postStages[postflop.street];
   paintPostActionLabel();
-  $('#post-turn-action-wrap').hidden=postflop.street!==4;
   $('#post-previous-turn').hidden=size!==5;
   const next=$('#post-random-next');
   next.hidden=size!==3&&size!==4;
@@ -3129,7 +3185,7 @@ function paintPostCards() {
 }
 function paintPostActionLabel() {
   const street=postflop.street;
-  $('#post-amount-label').textContent=street===4&&$('#post-action').value!=='call'?'턴에서 내가 건 금액':postStages[street]+'에서 콜할 금액';
+  $('#post-amount-label').textContent=postStages[street]+($('#post-action').value==='bet'?'에서 내가 건 금액':'에서 콜할 금액');
 }
 function openPostPicker(target) {
   const other=target==='hero'?'board':'hero';
@@ -3161,14 +3217,14 @@ function setPostCards(target,cards,roll=null) {
     const number=cards.length,current=postflop.street,after=Math.max(3,number);
     if(previous.length===4)captureTurnRecord(previous);
     if(after!==current){
-      postAmounts[current]={base:$('#post-base').value,amount:$('#post-amount').value};
+      postAmounts[current]={base:$('#post-base').value,amount:$('#post-amount').value,action:$('#post-action').value};
       postflop.street=after;
-      if(roll)postAmounts[after]={base:String(+(roll.total.toPrecision(15))),amount:'0'};
+      if(roll)postAmounts[after]={base:String(+(roll.total.toPrecision(15))),amount:'0',action:'call'};
       const saved=postAmounts[after];
       const matchingTurn=after===4&&postflop.turnRecord?.board===cards.join(',');
       $('#post-base').value=!roll&&matchingTurn?postflop.turnRecord.base:saved.base;
       $('#post-amount').value=!roll&&matchingTurn?postflop.turnRecord.amount:saved.amount;
-      $('#post-action').value=!roll&&matchingTurn?postflop.turnRecord.action:'bet';
+      $('#post-action').value=!roll&&matchingTurn?postflop.turnRecord.action:saved.action;
       $('#post-random-count').value=String(after);
     }
     if(number===5&&(previous.length!==5||cards.slice(0,4).some((card,i)=>card!==previous[i])))restoreTurnRecord(cards);
@@ -3221,24 +3277,19 @@ function paintPost() {
     result.innerHTML='';
     return;
   }
-  const {total,threshold,amount:paid}=current;
-  const ownBet=size===4&&current.action==='bet';
-  const filterTurn=size>=4&&postUsesTurnFilter(turn);
-  let bill=paid?(ownBet?'콜로 따라오는 데 필요한 몫 ':'내 콜 기준 ')+'<b>'+chips(paid)+' ÷ '+chips(total)+' = '+percent(threshold)+'</b>':
-    '체크 · 추가로 낼 칩 0';
-  if(opponents>1&&paid)bill+=' · 나와 상대 '+opponents+'명이 같은 금액을 내는 경우.';
-  if(size>=4){
-    if(filterTurn){
-      bill+=size===4?' · 상대 콜 후보에 적용했어요.':' · 이전 턴 콜 기준 '+percent(turn.threshold)+'을 적용했어요.';
-    }else if(turn.amount){
-      bill+=' · '+(turn.opponents>1?'다인전이라':'상대가 먼저 건 턴이라')+' 플랍에서 남긴 상대 범위를 사용해요.';
-    }else{
-      bill+=size===4?' · 플랍에서 남긴 상대 후보를 써요.':' · 이전 턴은 체크로 계산해요.';
-    }
-  }
-  price.innerHTML='<p>'+bill+'</p>';
+  const {base,total,threshold,amount:paid}=current;
+  const ownBet=current.action==='bet';
+  const filterTurn=size===5&&postUsesCallFilter(turn);
+  const who=ownBet?'상대 콜 기준':'내 콜 기준';
+  const odds='<div class="post-price-line"><span>팟 오즈 · '+who+'</span><strong>'+percent(threshold)+'</strong>'+
+    '<span>'+chips(paid)+' ÷ '+chips(total)+'칩</span></div>';
+  let note=opponents>1&&paid?'모두 같은 금액을 내고 끝까지 보는 가정이에요. 나와 한 사람만 칩을 내면 '+percent(postflopPrice(base,paid).threshold)+'예요.':'';
+  if(filterTurn)note+=(note?' ':'')+'이전 턴의 상대 콜 기준 '+percent(turn.threshold)+'도 적용했어요.';
+  price.innerHTML=paid?odds+(note?'<p class="fine">'+note+'</p>':''):
+    '<div class="post-price-line"><span>팟 오즈 · 체크</span><strong>0.0%</strong><span>추가로 낼 칩 0</span></div>'+
+    (note?'<p class="fine">'+note+'</p>':'');
   if(!postflop.rows){result.innerHTML='';return;}
-  const display=postDisplayRows(postflop.rows,size,turn);
+  const display=postDisplayRows(postflop.rows,size,current,turn);
   const selected=postSelectedGroups(display);
   paintPostGroupControls('post-range-filters',display,size,selected);
   const rows=display.filter(item=>selected.has(item.tag)).map(item=>item.row);
@@ -3260,18 +3311,11 @@ function paintPost() {
     const currentCount=opponents===1?rows.length:cases;
     const hand=decodeScore(evaluate(postflop.hero.concat(postflop.board))).name;
     const diagnostic='<p class="fine">현재 내 족보 <b>'+hand+'</b> · 지금 단독으로 앞섬 '+percent(ahead/currentCount)+' · 뒤짐 '+percent(behind/currentCount)+' · 공동 1위 '+percent((currentCount-ahead-behind)/currentCount)+'</p>';
-    let baseline='';
-    if(filterTurn&&rows.length<postflop.rows.length){
-      const key=opponents+':check';
-      if(!postflop.cache.has(key))postflop.cache.set(key,opponents===1?postSingle(postflop.rows):postMultiway(postflop.rows,postflop.plan,opponents));
-      const check=postflop.cache.get(key);
-      if(check.cases>=100||opponents===1)baseline='<p class="fine">턴 체크 범위에서는 내 승률 <b>'+percent(check.wins/check.cases)+'</b>예요. 위 결과는 선택한 색상의 상대 패로 계산했어요.</p>';
-    }
     result.innerHTML=count+'<dl class="postflop-results">'+metrics.map(([key,value])=>'<div><dt>'+postMetricLabels[key]+' <button type="button" class="post-help" data-post-metric="'+key+'" aria-label="'+postMetricLabels[key]+' 계산법">?</button></dt><dd>'+value+'</dd></div>').join('')+'</dl>'+
-      diagnostic+baseline+(opponents>1?'<p class="fine">겹치는 카드 없이 '+chips(cases)+'개를 뽑아 추정했어요.</p>':'')+
+      diagnostic+(opponents>1?'<p class="fine">겹치는 카드 없이 '+chips(cases)+'개를 뽑아 추정했어요.</p>':'')+
       (paid&&!ownBet?'<p class="fine">추가 베팅 없이 끝까지 본다면 <b>'+comparable+'</b>이에요.</p>':'');
   }
-  if($('#post-range-dialog').open)paintPostRangeGrid(display,size,turn,selected);
+  if($('#post-range-dialog').open)paintPostRangeGrid(display,size,current,turn,selected);
 }
 function postSelectedGroups(display) {
   const selected=postflop.rangeSelection;
@@ -3281,8 +3325,7 @@ function paintPostGroupControls(id,display,size,selected) {
   const node=$('#'+id);
   node.hidden=!display.length;
   if(!display.length){node.innerHTML='';return;}
-  const order=size===3?['flopMade','flopDraw','live']:
-    size===4?['turnNew','raise','turnDraw','call','fold','live']:['riverRaise','flop','turn','river','other'];
+  const order=postGroupOrder[size];
   const counts=new Map();
   for(const {tag} of display)counts.set(tag,(counts.get(tag)||0)+1);
   const chips=order.filter(tag=>counts.has(tag)).map(tag=>
@@ -3293,7 +3336,7 @@ function paintPostGroupControls(id,display,size,selected) {
     [['all','모두 선택'],['default','기본으로']].map(([action,label])=>
       '<button type="button" class="secondary" data-post-group-action="'+action+'" data-post-group-scope="'+id+'">'+label+'</button>').join('')+
     '</div></div><div class="post-color-options">'+chips.join('')+'</div>'+
-    (counts.has('fold')?'<p class="fine">턴 콜 기준 미달도 선택하면 그 패가 남아 있다고 가정해 계산해요. 기본 선택에서는 빠져 있어요.</p>':'');
+    (counts.has('fold')?'<p class="fine">콜 기준 미달도 선택하면 그 패가 남아 있다고 가정해 계산해요. 기본 선택에서는 빠져 있어요.</p>':'');
 }
 function postRangeColor(items) {
   const counts=new Map();
@@ -3308,7 +3351,7 @@ function postRangeColor(items) {
   }
   return 'linear-gradient(145deg,'+stops.join(',')+')';
 }
-function paintPostRangeGrid(display,size,turn,selected) {
+function paintPostRangeGrid(display,size,current,turn,selected) {
   const status=$('#post-range-status'),matrix=$('#post-range-matrix'),detail=$('#post-range-hand');
   const shown=new Map(), counts=new Map();
   for(const row of postflop.rows)counts.set(row.hand,(counts.get(row.hand)||0)+1);
@@ -3320,6 +3363,8 @@ function paintPostRangeGrid(display,size,turn,selected) {
   $('#post-range-board').innerHTML='<strong>공용 카드 · '+postStages[size]+'</strong><div>'+cardSlots(postflop.board,size)+'</div>';
   const kept=display.filter(item=>selected.has(item.tag)).length;
   status.textContent=chips(kept)+'개로 내 승률을 계산했어요. 칸의 숫자는 선택한 조합 / 플랍 기준을 통과한 조합이에요. 색이 섞인 칸은 조합별로 판단이 달라요.';
+  $('#post-range-progress').hidden=true;
+  matrix.hidden=false;
   matrix.innerHTML='<div class="grid-scroll" tabindex="0" aria-label="상대 패 13×13 표"><div class="eq-class-grid post-range-grid">'+handList.map(hand=>{
     const items=shown.get(hand)||[],total=counts.get(hand)||0;
     const kept=items.filter(item=>selected.has(item.tag)).length;
@@ -3331,21 +3376,23 @@ function paintPostRangeGrid(display,size,turn,selected) {
   detail.hidden=!combos;
   if(!combos)return;
   const headers=['상대 카드','플랍에서 남긴 이유',size===5?'족보 변화 (플랍 → 턴 → 리버)':'현재 상대 족보','색의 뜻','상대 에퀴티 (내 실제 패 기준)','내 1대1 승률'];
-  const showReference=size>3&&postUsesTurnFilter(turn);
-  if(showReference)headers.push('턴 콜 판단용 상대 에퀴티');
+  headers.push('보드 기준 상대 에퀴티 · '+(size===3?'표본':'1대1'));
+  if(size===5&&postUsesCallFilter(turn))headers.push('이전 턴 상대 에퀴티');
+  if(current.amount&&current.action==='bet'&&current.opponents===1)headers.push('상대 콜 기준 '+percent(current.threshold));
   if(size<5)headers.push('뒤집어 이기는 카드');
   const values=combos.map(({row,tag})=>{
     const history=row.stages.map(stage=>stage.name);
-    const cells=[cardText(row.a)+' '+cardText(row.b),row.link,size===5?history.join(' → '):history.at(-1),
-      postLabels[tag][0]+(selected.has(tag)?' · 계산에 포함':' · 계산 제외')+((tag==='raise'||tag==='turnNew')&&showReference?' · '+chips(turn.amount*3)+'칩으로 올리는 예':'')+
-        ((tag==='flopDraw'||tag==='turnDraw')?' · 한 장 완성 후보 '+row.drawOuts+'장':'')+
-        (tag==='riverRaise'?' · 공개 범위 상대 '+percent(row.riverValue):''),
-      percent(postOpponentEquity(row)),percent(row.wins/row.cases)];
-    if(showReference)cells.push(row.referenceEquity===null?'—':percent(row.referenceEquity));
+    const showEquity=value=>value===null?'—':percent(value);
+    const cells=['<span class="post-combo-cards">'+cardsMarkup([row.a,row.b],true)+'</span>',row.link,size===5?history.join(' → '):history.at(-1),
+      postLabels[tag][0]+(selected.has(tag)?' · 계산에 포함':' · 계산 제외')+
+        ((tag==='flopDraw'||tag==='turnDraw')?' · 한 장 완성 후보 '+row.drawOuts+'장':''),
+      percent(postOpponentEquity(row)),percent(row.wins/row.cases),showEquity(row.referenceEquity)];
+    if(size===5&&postUsesCallFilter(turn))cells.push(showEquity(row.turnEquity));
+    if(postUsesCallFilter(current))cells.push(row.referenceEquity===null?'—':postMissesCall(row.referenceEquity,current)?'미달':'충족');
     if(size===5)return cells;
     const outs=row.outs;
     if(!outs)return cells.concat('현재 동률');
-    const side=outs.side==='hero'?'내':'상대',list=outs.secure.map(cardText).join(' ');
+    const side=outs.side==='hero'?'내':'상대',list=outs.secure.length?'<span class="post-combo-cards">'+cardsMarkup(outs.secure,true)+'</span>':'';
     return cells.concat(side+' '+outs.secure.length+'/'+outs.available+'장'+(list?' · '+list:'')+
       (size===3&&outs.ahead.length!==outs.secure.length?' <small>(턴에 앞서는 후보는 '+outs.ahead.length+'장)</small>':''));
   });
@@ -3354,6 +3401,19 @@ function paintPostRangeGrid(display,size,turn,selected) {
 }
 function runPostflop() {
   const job=++postflop.job,status=$('#post-progress');
+  const mode=postflop.rangeMode;
+  const nextMode=mode==='gto'?'all':'gto';
+  $('#post-range-mode').textContent=postRangeModes[mode]+' 사용 중';
+  $('#post-range-switch').textContent=postRangeModes[nextMode]+'으로 전환';
+  if($('#post-range-dialog').open){
+    $('#post-range-status').textContent='';
+    $('#post-range-matrix').hidden=true;
+    $('#post-range-legend').hidden=true;
+    $('#post-range-hand').hidden=true;
+    const progress=$('#post-range-progress');
+    progress.hidden=false;
+    progress.textContent='상대 패를 다시 계산 중이에요.';
+  }
   postflop.rows=null;
   postflop.cache.clear();
   postflop.gridHand=null;
@@ -3365,14 +3425,18 @@ function runPostflop() {
     return;
   }
   const plan=preparePostflop(postflop.hero,postflop.board),rows=[];
-  const turnReference=postflop.board.length>=4?preparePostTurnReference(postflop.board.slice(0,4)):null;
-  const riverReference=postflop.board.length===5?preparePostRiverReference(postflop.board):null;
+  const size=plan.board.length;
+  const references={
+    flop:size===3?preparePostFlopReference(plan.board,mode):null,
+    turn:size>=4?preparePostTurnReference(plan.board.slice(0,4),mode):null,
+    river:size===5?preparePostRiverReference(plan.board,mode):null
+  };
   postflop.plan=plan;
   function batch(start) {
     if(job!==postflop.job)return;
     const end=Math.min(plan.candidates.length,start+45);
     for(let i=start;i<end;i++){
-      const row=postBuildRow(plan,plan.candidates[i],turnReference,riverReference);
+      const row=postBuildRow(plan,plan.candidates[i],references,mode);
       if(row)rows.push(row);
     }
     if(end<plan.candidates.length){setTimeout(()=>batch(end),0);return;}
@@ -3384,11 +3448,16 @@ function runPostflop() {
   setTimeout(()=>batch(0),0);
 }
 function postflopAction(data,id) {
+  if(id==='post-range-switch'){
+    postflop.rangeMode=postflop.rangeMode==='gto'?'all':'gto';
+    runPostflop();
+    return true;
+  }
   if(data.postGroup||data.postGroupAction){
-    const size=postflop.board.length;
-    const turn=size===5?getPostPrice('post-turn'):getPostPrice();
-    if(!turn||!postflop.rows)return true;
-    const display=postDisplayRows(postflop.rows,size,turn);
+    const size=postflop.board.length,current=getPostPrice();
+    const turn=size===5?getPostPrice('post-turn'):current;
+    if(!current||!turn||!postflop.rows)return true;
+    const display=postDisplayRows(postflop.rows,size,current,turn);
     if(data.postGroupAction==='default')postflop.rangeSelection=null;
     else if(data.postGroupAction==='all')postflop.rangeSelection=new Set(display.map(item=>item.tag));
     else {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d0f0e">
+<meta name="theme-color" content="#15191f">
 <title>Poker Field Lab</title>
 <style>
 :root{color-scheme:dark;--bg:#121512;--panel:#1b1e1b;--raised:#222722;--line:#3a423b;--text:#fff1e8;--muted:#c1c9c1;--subtle:#a4aba4;--accent:#f4b786;--mint:#a7e2c5;--lav:#d4e2d5;--max:1160px;--sans:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
@@ -447,18 +447,50 @@ summary::marker {color:var(--mint)}
   .guide-drawer {padding-inline:14px}
 }
 </style>
+<link rel="stylesheet" href="field.css">
+<script>
+(function () {
+  const name = location.hash.slice(1);
+  document.documentElement.dataset.pokerView = !name ? 'cover' : name === 'menu' ? 'menu' : 'app';
+})();
+</script>
 </head>
 <body>
+<main id="field-cover" aria-label="Poker Field Lab 시작 화면">
+  <img class="field-cover-photo" src="poker-start.jpg" alt="" fetchpriority="high" width="1920" height="1200">
+  <a class="field-start" href="#menu">Start</a>
+</main>
+<main id="field-menu" aria-labelledby="field-menu-title">
+  <div class="field-menu-inner">
+    <div class="field-menu-heading">
+      <div class="brand"><span aria-hidden="true">♠</span><b>POKER</b> FIELD LAB</div>
+      <h1 id="field-menu-title" tabindex="-1">어디부터 볼까요?</h1>
+    </div>
+    <nav class="field-options" aria-label="시작 메뉴">
+<a class="field-option" href="#odds">
+  <span class="field-option-icon" aria-hidden="true">♠</span><span><strong>Simulation</strong><small>카드와 베팅으로 승률 계산</small></span><span class="field-option-arrow" aria-hidden="true">›</span>
+</a>
+<a class="field-option" href="#positions">
+  <span class="field-option-icon" aria-hidden="true">◎</span><span><strong>Setting</strong><small>자리 이름과 진행 순서</small></span><span class="field-option-arrow" aria-hidden="true">›</span>
+</a>
+<a class="field-option" href="#ranges">
+  <span class="field-option-icon" aria-hidden="true">♣</span><span><strong>Preflop Range</strong><small>상황별 시작 패 범위</small></span><span class="field-option-arrow" aria-hidden="true">›</span>
+</a>
+    </nav>
+    <a class="field-menu-back" href="#">‹ 시작 화면</a>
+  </div>
+</main>
+<div id="field-app">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap top-inner">
   <div class="brand-group">
     <button type="button" id="menuButton" class="menu-button" aria-label="포커 족보 메뉴" aria-haspopup="dialog" aria-controls="guideDrawer" aria-expanded="false"><i></i><i></i><i></i></button>
-    <a href="#main" class="brand"><span aria-hidden="true">♠</span><b>POKER</b> FIELD LAB</a>
+    <a href="#menu" class="brand"><span aria-hidden="true">♠</span><b>POKER</b> FIELD LAB</a>
   </div>
   <nav aria-label="주 메뉴"><a href="#odds">Simulation</a><a href="#positions">Setting</a><a href="#ranges">Preflop Range</a><a href="#terms" data-open-terms="true">용어</a></nav>
 </div></header><main id="main">
 <section id="odds" class="wrap section">
-  <div class="section-title"><h1>SIMULATION</h1></div>
+  <div class="section-title"><h1 tabindex="-1">Simulation</h1></div>
   <article class="panel lesson postflop-tool" id="fast-equity" aria-label="상대 패와 내 승률 계산">
     <div class="post-input-section">
       <h3>카드</h3>
@@ -573,7 +605,7 @@ summary::marker {color:var(--mint)}
     <div id="post-range-matrix"></div>
     <div id="post-range-hand" class="price-summary" aria-live="polite" hidden></div>
   </dialog>
-<div class="panel lesson" id="draw-guide"><h3>내 패가 좋아지는 카드부터 세어 봐요.</h3><p>모두 <b>플랍에서 시작</b>해요. ‘턴 한 장’은 지금부터 카드 한 장, ‘리버까지’는 턴과 리버 중 적어도 한 장에서 맞는 확률이에요. 카드가 맞아도 상대가 더 높은 족보를 만들 수 있어요.</p><div class="table-scroll" id="draw-examples" tabindex="0" aria-label="아웃츠별 상황 예시 표"></div></div>
+<details class="panel lesson" id="draw-guide"><summary>내 패가 좋아지는 카드부터 세어 봐요.</summary><p>모두 <b>플랍에서 시작</b>해요. ‘턴 한 장’은 지금부터 카드 한 장, ‘리버까지’는 턴과 리버 중 적어도 한 장에서 맞는 확률이에요. 카드가 맞아도 상대가 더 높은 족보를 만들 수 있어요.</p><div class="table-scroll" id="draw-examples" tabindex="0" aria-label="아웃츠별 상황 예시 표"></div></details>
   <details id="odds-why" style="margin-top:8px"><summary>왜 25%에서 본전이에요?</summary><div class="lesson-grid"><div><p>팟 100에 상대가 50을 벳했어요. 지금 폴드하면 추가 손익은 0. 콜해서 이기면 <b>+150</b>, 지면 <b>−50</b>이에요.</p><p><b>1번 승리 +150, 3번 패배 −150.</b> 4번 중 1번 이기면 본전이에요. 내 50까지 포함한 최종 팟 200에서 <b>50 ÷ 200 = 25%</b>로 같은 값을 얻어요. 1:1 상대라면 무승부를 절반 승리로 세면 돼요.</p></div><div><p>9아웃츠는 플랍에서 <b>한 장만</b> 보면 19.1%, <b>리버까지 두 장</b>을 보면 35.0%예요. 올인처럼 추가 비용 없이 리버까지 볼 때 두 장 확률을 쓸 수 있어요.</p><p>일반 플랍 콜 뒤엔 턴에 새 벳이 나올 수 있어요. 또 드로우를 맞혀도 상대가 더 좋은 족보로 이길 수 있고, 빗맞혀도 내가 앞설 수 있어요. 추가 칩을 따거나 잃을 가능성과 실제로 쇼다운까지 갈 수 있는지도 콜에 영향을 줘요.</p></div></div></details>
   <details id="common-odds" style="margin-top:8px"><summary>자주 보는 확률과 프리플랍 매치업</summary><div class="duo-tables" id="common-tables"></div></details>
     <details id="reference-calculators" class="source-disclosure" style="margin-top:8px"><summary>직접 상대 패를 고르는 에퀴티 계산기</summary>
@@ -616,7 +648,7 @@ summary::marker {color:var(--mint)}
 </section>
 
 <section id="positions" class="wrap section foundations">
-  <div class="section-title"><h2>SETTING</h2></div>
+  <div class="section-title"><h2 tabindex="-1">Setting</h2></div>
   
 <div id="hand" class="panel flow-panel">
   <div class="flow-head"><div class="segmented" id="flow-size" aria-label="테이블 인원"></div><div class="segmented" id="flow-streets" aria-label="스트리트 선택"></div></div>
@@ -639,7 +671,7 @@ summary::marker {color:var(--mint)}
 
 
 <section id="ranges" class="wrap section">
-  <div class="section-title"><h2>PREFLOP RANGE</h2></div>
+  <div class="section-title"><h2 tabindex="-1">Preflop Range</h2></div>
   <div class="panel range-panel" id="range-tool">
     <div id="range-tabs" class="segmented" aria-label="프리플랍 상황"></div>
     <div class="range-notation" aria-label="카드 무늬 표기"><span>S = 같은 무늬</span><span>O = 다른 무늬</span></div><div id="range-standard">
@@ -692,6 +724,7 @@ summary::marker {color:var(--mint)}
 </dialog>
 </main>
 <dialog id="guideDrawer" class="guide-drawer" aria-labelledby="guide-title"><div class="drawer-head"><h2 id="guide-title">포커 족보</h2><button id="closeGuide" class="secondary" aria-label="가이드 닫기" type="button">닫기 ×</button></div><div class="guide-layout"><section id="rankGuide"><div id="handGuide"></div></section></div></dialog><footer class="wrap footer"><a class="brand" href="#main"><span aria-hidden="true">♠</span><b>POKER</b> FIELD LAB</a><a href="https://www.pokerskill.com/ko/charts/" target="_blank" rel="noreferrer">차트 출처 · Poker Skill</a></footer>
+</div>
 <script>const chartData = {
   "open": {
     "UTG": [
@@ -3730,6 +3763,26 @@ setStudyExample('turnKnown');
 renderTerms();
 if(location.hash==='#push-fold')switchRange('short-push');
 if(location.hash)revealReferenceTarget(location.hash.slice(1));
+
+function readFieldLocation(moveFocus=false) {
+  const previous=document.documentElement.dataset.pokerView;
+  const targetId=location.hash.slice(1);
+  const view=!targetId?'cover':targetId==='menu'?'menu':'app';
+  document.documentElement.dataset.pokerView=view;
+  if(view!=='app'){
+    window.scrollTo({top:0,behavior:'instant'});
+    if(moveFocus)document.querySelector(view==='menu'?'#field-menu-title':'.field-start').focus({preventScroll:true});
+    return;
+  }
+  const target=revealReferenceTarget(targetId);
+  if(targetId==='terms'&&target)target.open=true;
+  if(!moveFocus||previous!==view){
+    target?.scrollIntoView({behavior:'instant'});
+    if(moveFocus)target?.querySelector('.section-title :is(h1,h2)')?.focus({preventScroll:true});
+  }
+}
+window.addEventListener('hashchange',()=>readFieldLocation(true));
+requestAnimationFrame(()=>readFieldLocation());
 </script>
 </body>
 </html>

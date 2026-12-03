@@ -447,7 +447,7 @@ summary::marker {color:var(--mint)}
   .guide-drawer {padding-inline:14px}
 }
 </style>
-<link rel="stylesheet" href="field.css?v=photo-menu">
+<link rel="stylesheet" href="field.css?v=instrument-sans">
 <script>
 (function () {
   const name = location.hash.slice(1);
@@ -464,27 +464,23 @@ summary::marker {color:var(--mint)}
 <main id="field-menu" aria-labelledby="field-menu-title">
   <div class="field-menu-inner">
     <div class="field-menu-heading">
-      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2C10.1 4.7 8 6 5.5 8.3 3.8 9.8 3 11.4 3 13.1c0 2.7 2 4.9 4.7 4.9 1.4 0 2.5-.5 3.3-1.5-.1 2.5-1.4 4.4-2.7 5.5h7.4c-1.3-1.1-2.6-3-2.7-5.5.8 1 1.9 1.5 3.3 1.5 2.7 0 4.7-2.2 4.7-4.9 0-1.7-.8-3.3-2.5-4.8C16 6 13.9 4.7 12 2Z" fill="currentColor"/></svg></span><b>POKER</b> FIELD LAB</div>
-      <h1 id="field-menu-title" tabindex="-1">어디부터 볼까요?</h1>
+      <h1 class="brand" id="field-menu-title" tabindex="-1"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2C10.1 4.7 8 6 5.5 8.3 3.8 9.8 3 11.4 3 13.1c0 2.7 2 4.9 4.7 4.9 1.4 0 2.5-.5 3.3-1.5-.1 2.5-1.4 4.4-2.7 5.5h7.4c-1.3-1.1-2.6-3-2.7-5.5.8 1 1.9 1.5 3.3 1.5 2.7 0 4.7-2.2 4.7-4.9 0-1.7-.8-3.3-2.5-4.8C16 6 13.9 4.7 12 2Z" fill="currentColor"/></svg></span><b>POKER</b> FIELD LAB</h1>
     </div>
     <nav class="field-options" aria-label="시작 메뉴">
 <a class="field-option field-option-simulation" href="#odds">
   <img src="field-simulation.jpg" alt="" decoding="async" fetchpriority="low">
   <span class="field-option-copy"><strong>Simulation</strong><small>카드와 베팅으로 승률 계산</small></span>
-  <span class="field-option-arrow" aria-hidden="true">↗</span>
 </a>
 <a class="field-option field-option-setting" href="#positions">
   <img src="field-setting.jpg" alt="" decoding="async" fetchpriority="low">
   <span class="field-option-copy"><strong>Setting</strong><small>자리 이름과 진행 순서</small></span>
-  <span class="field-option-arrow" aria-hidden="true">↗</span>
 </a>
 <a class="field-option field-option-range" href="#ranges">
   <img src="field-range.jpg" alt="" decoding="async" fetchpriority="low">
   <span class="field-option-copy"><strong>Preflop Range</strong><small>상황별 시작 패 범위</small></span>
-  <span class="field-option-arrow" aria-hidden="true">↗</span>
 </a>
     </nav>
-    <a class="field-menu-back" href="#">‹ 시작 화면</a>
+
   </div>
 </main>
 <div id="field-app">
@@ -494,7 +490,7 @@ summary::marker {color:var(--mint)}
     <button type="button" id="menuButton" class="menu-button" aria-label="포커 족보 메뉴" aria-haspopup="dialog" aria-controls="guideDrawer" aria-expanded="false"><i></i><i></i><i></i></button>
     <a href="#menu" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2C10.1 4.7 8 6 5.5 8.3 3.8 9.8 3 11.4 3 13.1c0 2.7 2 4.9 4.7 4.9 1.4 0 2.5-.5 3.3-1.5-.1 2.5-1.4 4.4-2.7 5.5h7.4c-1.3-1.1-2.6-3-2.7-5.5.8 1 1.9 1.5 3.3 1.5 2.7 0 4.7-2.2 4.7-4.9 0-1.7-.8-3.3-2.5-4.8C16 6 13.9 4.7 12 2Z" fill="currentColor"/></svg></span><b>POKER</b> FIELD LAB</a>
   </div>
-  <nav aria-label="주 메뉴"><a href="#odds">시뮬레이션</a><a href="#positions">세팅</a><a href="#ranges">레인지</a><a href="#terms" data-open-terms="true">용어</a></nav>
+  <nav aria-label="주 메뉴"><a href="#odds">Simulation</a><a href="#positions">Setting</a><a href="#ranges">Range</a><a href="#terms" data-open-terms="true">Glossary</a></nav>
 </div></header><main id="main">
 <section id="odds" class="wrap section">
   <div class="section-title"><h1 tabindex="-1">Simulation</h1></div>

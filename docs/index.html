@@ -447,7 +447,7 @@ summary::marker {color:var(--mint)}
   .guide-drawer {padding-inline:14px}
 }
 </style>
-<link rel="stylesheet" href="field.css?v=cover-touch-focus">
+<link rel="stylesheet" href="field.css?v=opening-fade">
 <script>
 (function () {
   const name = location.hash.slice(1);
@@ -3766,10 +3766,38 @@ renderTerms();
 if(location.hash==='#push-fold')switchRange('short-push');
 if(location.hash)revealReferenceTarget(location.hash.slice(1));
 
+let finishFieldExit;
+function fadeFieldScreen(screen) {
+  if (!screen.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const previousScroll = window.scrollY;
+  screen.classList.add('field-exiting');
+  screen.inert = true;
+  screen.scrollTop = previousScroll;
+  const fade = screen.animate({opacity: [1, 0]}, {duration: 500, easing: 'ease', fill: 'both'});
+
+  finishFieldExit = () => {
+    fade.onfinish = null;
+    screen.classList.remove('field-exiting');
+    screen.inert = false;
+    screen.scrollTop = 0;
+    fade.cancel();
+    finishFieldExit = null;
+  };
+  fade.onfinish = finishFieldExit;
+}
+
 function readFieldLocation(moveFocus=false) {
   const previous=document.documentElement.dataset.pokerView;
   const targetId=location.hash.slice(1);
   const view=!targetId?'cover':targetId==='menu'?'menu':'app';
+  if (moveFocus && previous !== view) {
+    finishFieldExit?.();
+    if (previous === 'cover' && view === 'menu') {
+      fadeFieldScreen(document.getElementById('field-cover'));
+    } else if (previous === 'menu' && ['odds', 'positions', 'ranges'].includes(targetId)) {
+      fadeFieldScreen(document.getElementById('field-menu'));
+    }
+  }
   document.documentElement.dataset.pokerView=view;
   if(view!=='app'){
     window.scrollTo({top:0,behavior:'instant'});

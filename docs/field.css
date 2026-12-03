@@ -566,13 +566,13 @@ th, td { border-color: var(--line); }
 .field-option small { color: #f2e9dc; text-shadow: 0 1px 8px #04060bcc; }
 .field-option:focus-visible strong { transform: scale(1.065); }
 
-.field-option { --photo-exposure: .84; --photo-saturation: .67; }
-.field-option-simulation { --photo-exposure: .76; }
-.field-option-setting { --photo-exposure: .94; }
-.field-option-range { --photo-exposure: .86; --photo-saturation: .6; }
+.field-option { --photo-exposure: .63; --photo-saturation: .67; }
+.field-option-simulation { --photo-exposure: .58; }
+.field-option-setting { --photo-exposure: .68; }
+.field-option-range { --photo-exposure: .65; --photo-saturation: .6; }
 .field-option img { filter: saturate(var(--photo-saturation)) brightness(var(--photo-exposure)) contrast(1.025); }
 .field-option::after {
-  background: linear-gradient(180deg, #090d17df 0%, #0b1019ad 18%, #131a2455 38%, #141b2b13 66%, #0a0e1733 100%);
+  background: linear-gradient(180deg, #090d178f 0%, #0b101965 14%, #131a2424 36%, #141b2b0e 68%, #0a0e1722 100%);
 }
 @media (hover: hover) and (pointer: fine) {
   .field-option:hover strong { transform: scale(1.065); }
@@ -588,5 +588,5 @@ th, td { border-color: var(--line); }
 }
 
 @media (max-width: 650px) {
-  .field-option::after { background: radial-gradient(ellipse 76% 46% at left bottom, #090d17eb 0%, #090d17d2 33%, #090d1778 62%, transparent 100%); }
+  .field-option::after { background: radial-gradient(ellipse 76% 46% at left bottom, #090d17c2 0%, #090d17a8 33%, #090d1755 62%, transparent 100%); }
 }

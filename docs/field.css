@@ -431,6 +431,11 @@ th, td { border-color: var(--line); }
 #flow-felt .orbit-center>strong { color: #f1d194; }
 #field-app :is(.range-grid,.post-range-grid) button[aria-pressed=true] { outline-color: #fff0aa; }
 :focus-visible { outline: 2px solid #ffdb82; outline-offset: 3px; }
+@media (hover: none) and (pointer: coarse) {
+  /* Static headings receive focus when a navigation destination opens. */
+  #field-menu-title:focus,
+  .section-title :is(h1, h2)[tabindex="-1"]:focus { outline: none; }
+}
 @media (max-width: 620px) {
   html { scroll-padding-top: 97px; }
   #field-app .top-inner { height: auto; padding-block: 7px 4px; gap: 4px; }
@@ -457,7 +462,7 @@ th, td { border-color: var(--line); }
 }
 
 /* Entry and photo navigation */
-.field-cover-photo { filter: brightness(.53) saturate(.73); }
+.field-cover-photo { filter: brightness(.56) saturate(.73); }
 #field-cover::after {
   background: radial-gradient(ellipse at 52% 52%, #03060905 25%, #03060925 67%, #03060961 100%),
               linear-gradient(180deg, #05080d2c, transparent 32%, transparent 72%, #05080d68);

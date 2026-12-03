@@ -480,7 +480,7 @@ th, td { border-color: var(--line); }
 }
 .field-start:hover { color: #191613; background: #f6f1e8; border-color: #f6f1e8; transform: none; }
 @media (max-width: 760px) {
-  .field-cover-copy { gap: clamp(28px, 4.25svh, 38px); }
+  .field-cover-copy { gap: clamp(132px, 24svh, 238px); }
   .field-start { padding: 0; width: 106px; min-height: 44px; max-width: 100%; letter-spacing: .38em; }
 }
 #field-menu { display: block; padding: 0; }

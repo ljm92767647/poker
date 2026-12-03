@@ -447,7 +447,7 @@ summary::marker {color:var(--mint)}
   .guide-drawer {padding-inline:14px}
 }
 </style>
-<link rel="stylesheet" href="field.css">
+<link rel="stylesheet" href="field.css?v=photo-menu">
 <script>
 (function () {
   const name = location.hash.slice(1);
@@ -458,23 +458,30 @@ summary::marker {color:var(--mint)}
 <body>
 <main id="field-cover" aria-label="Poker Field Lab 시작 화면">
   <img class="field-cover-photo" src="poker-start.jpg" alt="" fetchpriority="high" width="1920" height="1200">
-  <a class="field-start" href="#menu">Start</a>
+  <h1 class="field-cover-title">Poker Field Lab</h1>
+  <a class="field-start" href="#menu">START</a>
 </main>
 <main id="field-menu" aria-labelledby="field-menu-title">
   <div class="field-menu-inner">
     <div class="field-menu-heading">
-      <div class="brand"><span aria-hidden="true">♠</span><b>POKER</b> FIELD LAB</div>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2C10.1 4.7 8 6 5.5 8.3 3.8 9.8 3 11.4 3 13.1c0 2.7 2 4.9 4.7 4.9 1.4 0 2.5-.5 3.3-1.5-.1 2.5-1.4 4.4-2.7 5.5h7.4c-1.3-1.1-2.6-3-2.7-5.5.8 1 1.9 1.5 3.3 1.5 2.7 0 4.7-2.2 4.7-4.9 0-1.7-.8-3.3-2.5-4.8C16 6 13.9 4.7 12 2Z" fill="currentColor"/></svg></span><b>POKER</b> FIELD LAB</div>
       <h1 id="field-menu-title" tabindex="-1">어디부터 볼까요?</h1>
     </div>
     <nav class="field-options" aria-label="시작 메뉴">
-<a class="field-option" href="#odds">
-  <span class="field-option-icon" aria-hidden="true">♠</span><span><strong>Simulation</strong><small>카드와 베팅으로 승률 계산</small></span><span class="field-option-arrow" aria-hidden="true">›</span>
+<a class="field-option field-option-simulation" href="#odds">
+  <img src="field-simulation.jpg" alt="" decoding="async" fetchpriority="low">
+  <span class="field-option-copy"><strong>Simulation</strong><small>카드와 베팅으로 승률 계산</small></span>
+  <span class="field-option-arrow" aria-hidden="true">↗</span>
 </a>
-<a class="field-option" href="#positions">
-  <span class="field-option-icon" aria-hidden="true">◎</span><span><strong>Setting</strong><small>자리 이름과 진행 순서</small></span><span class="field-option-arrow" aria-hidden="true">›</span>
+<a class="field-option field-option-setting" href="#positions">
+  <img src="field-setting.jpg" alt="" decoding="async" fetchpriority="low">
+  <span class="field-option-copy"><strong>Setting</strong><small>자리 이름과 진행 순서</small></span>
+  <span class="field-option-arrow" aria-hidden="true">↗</span>
 </a>
-<a class="field-option" href="#ranges">
-  <span class="field-option-icon" aria-hidden="true">♣</span><span><strong>Preflop Range</strong><small>상황별 시작 패 범위</small></span><span class="field-option-arrow" aria-hidden="true">›</span>
+<a class="field-option field-option-range" href="#ranges">
+  <img src="field-range.jpg" alt="" decoding="async" fetchpriority="low">
+  <span class="field-option-copy"><strong>Preflop Range</strong><small>상황별 시작 패 범위</small></span>
+  <span class="field-option-arrow" aria-hidden="true">↗</span>
 </a>
     </nav>
     <a class="field-menu-back" href="#">‹ 시작 화면</a>
@@ -485,9 +492,9 @@ summary::marker {color:var(--mint)}
 <header class="top"><div class="wrap top-inner">
   <div class="brand-group">
     <button type="button" id="menuButton" class="menu-button" aria-label="포커 족보 메뉴" aria-haspopup="dialog" aria-controls="guideDrawer" aria-expanded="false"><i></i><i></i><i></i></button>
-    <a href="#menu" class="brand"><span aria-hidden="true">♠</span><b>POKER</b> FIELD LAB</a>
+    <a href="#menu" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2C10.1 4.7 8 6 5.5 8.3 3.8 9.8 3 11.4 3 13.1c0 2.7 2 4.9 4.7 4.9 1.4 0 2.5-.5 3.3-1.5-.1 2.5-1.4 4.4-2.7 5.5h7.4c-1.3-1.1-2.6-3-2.7-5.5.8 1 1.9 1.5 3.3 1.5 2.7 0 4.7-2.2 4.7-4.9 0-1.7-.8-3.3-2.5-4.8C16 6 13.9 4.7 12 2Z" fill="currentColor"/></svg></span><b>POKER</b> FIELD LAB</a>
   </div>
-  <nav aria-label="주 메뉴"><a href="#odds">Simulation</a><a href="#positions">Setting</a><a href="#ranges">Preflop Range</a><a href="#terms" data-open-terms="true">용어</a></nav>
+  <nav aria-label="주 메뉴"><a href="#odds">시뮬레이션</a><a href="#positions">세팅</a><a href="#ranges">레인지</a><a href="#terms" data-open-terms="true">용어</a></nav>
 </div></header><main id="main">
 <section id="odds" class="wrap section">
   <div class="section-title"><h1 tabindex="-1">Simulation</h1></div>
@@ -551,24 +558,21 @@ summary::marker {color:var(--mint)}
     </div>
   </article>
   <div class="concept-grid post-explain" aria-label="포커 확률 계산법">
-    <article class="panel lesson">
-      <h3>팟 오즈</h3>
+    <details class="panel lesson"><summary>팟 오즈</summary>
       <p>팟 오즈는 콜 비용을 회수하려면 같은 상황에서 평균 어느 정도 이겨야 하는지 알려줘요.</p>
       <p class="post-formula">본전 기준 = 지금 더 낼 칩 ÷ 콜한 뒤의 전체 팟</p>
       <p>가운데 100칩에 상대가 50을 걸면 콜 직전 팟은 150, 내가 50을 내면 200이에요. 내 콜 기준은 <b>50 ÷ 200 = 25%</b>예요.</p>
-      <p class="study-emphasis"><b>여러 번 같은 상황을 반복했을 때의 평균</b>으로 정의되고 25%를 예시로 보면 추가 베팅과 비김이 없다면 네 판 중 한 판 이기면 본전이라는 말이예요.</p></article>
-    <article class="panel lesson">
-      <h3>에퀴티</h3>
+      <p class="study-emphasis"><b>여러 번 같은 상황을 반복했을 때의 평균</b>으로 정의되고 25%를 예시로 보면 추가 베팅과 비김이 없다면 네 판 중 한 판 이기면 본전이라는 말이예요.</p></details>
+    <details class="panel lesson"><summary>에퀴티</summary>
       <p><b>에퀴티는 승률에 비겼을 때 받는 몫을 더한 값</b>이에요. 한 판에서는 혼자 이기면 팟 전부, 공동 1위면 나눈 몫, 지면 0을 받아요. 그 결과를 여러 판으로 평균한 값이 에퀴티예요.</p>
       <p class="post-formula">1대1 에퀴티 = 단독 승률 + 비길 확률 × ½</p>
       <p>20%를 이기고 10%를 비기면 <b>20% + 10% × ½ = 25%</b>예요. 다인전에서도 두 명이 비기면 그 판의 ½, 세 명이면 ⅓씩 세요. 예를 들어 20%를 이기고 15%에서 세 명이 비기면 <b>20% + 15% × ⅓ = 25%</b>예요.</p>
-      <p class="fine"><span class="study-emphasis"><b>콜 판단.</b> 추가 베팅 없이 끝난다면 에퀴티 30%는 팟 오즈 25%보다 높으니 콜, 20%면 폴드, 25%면 본전이에요.</span> 다인전에서는 실제로 돈을 낸 사람의 칩을 팟에 포함하고, 플랍·턴에서 돈을 또 내야 할 수 있으면 그 비용도 생각해요.</p></article>
-    <article class="panel lesson">
-      <h3>아웃츠</h3>
+      <p class="fine"><span class="study-emphasis"><b>콜 판단.</b> 추가 베팅 없이 끝난다면 에퀴티 30%는 팟 오즈 25%보다 높으니 콜, 20%면 폴드, 25%면 본전이에요.</span> 다인전에서는 실제로 돈을 낸 사람의 칩을 팟에 포함하고, 플랍·턴에서 돈을 또 내야 할 수 있으면 그 비용도 생각해요.</p></details>
+    <details class="panel lesson"><summary>아웃츠</summary>
       <p><b>뒤진 패를 이기게 해 줄 남은 카드의 수</b>예요. 플랍·턴에서 상대 패를 예상하고, 다음 카드로 뒤집을 가능성을 계산할 때 써요. 족보가 좋아져도 상대에게 지는 카드나 두 족보에 겹치는 카드는 걸러요.</p>
       <p class="post-formula">한 장에서 맞힐 확률 = 아웃츠 ÷ 아직 보이지 않는 카드 수</p>
       <p><b>암산.</b> 한 장만 보면 아웃츠 <b>×2</b>, 플랍에서 추가 비용 없이 두 장을 다 보면 <b>×4</b>예요. 9장이라면 약 18%와 36%예요. (카드 수가 늘어날수록 간단식의 확률 오차가 커요)</p>
-      </article>
+      </details>
   </div>
   <div class="post-study-tables">
     <details class="panel lesson">
@@ -723,7 +727,7 @@ summary::marker {color:var(--mint)}
   <p id="glossary-definition"></p><p id="glossary-example"></p>
 </dialog>
 </main>
-<dialog id="guideDrawer" class="guide-drawer" aria-labelledby="guide-title"><div class="drawer-head"><h2 id="guide-title">포커 족보</h2><button id="closeGuide" class="secondary" aria-label="가이드 닫기" type="button">닫기 ×</button></div><div class="guide-layout"><section id="rankGuide"><div id="handGuide"></div></section></div></dialog><footer class="wrap footer"><a class="brand" href="#main"><span aria-hidden="true">♠</span><b>POKER</b> FIELD LAB</a><a href="https://www.pokerskill.com/ko/charts/" target="_blank" rel="noreferrer">차트 출처 · Poker Skill</a></footer>
+<dialog id="guideDrawer" class="guide-drawer" aria-labelledby="guide-title"><div class="drawer-head"><h2 id="guide-title">포커 족보</h2><button id="closeGuide" class="secondary" aria-label="가이드 닫기" type="button">닫기 ×</button></div><div class="guide-layout"><section id="rankGuide"><div id="handGuide"></div></section></div></dialog><footer class="wrap footer"><a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2C10.1 4.7 8 6 5.5 8.3 3.8 9.8 3 11.4 3 13.1c0 2.7 2 4.9 4.7 4.9 1.4 0 2.5-.5 3.3-1.5-.1 2.5-1.4 4.4-2.7 5.5h7.4c-1.3-1.1-2.6-3-2.7-5.5.8 1 1.9 1.5 3.3 1.5 2.7 0 4.7-2.2 4.7-4.9 0-1.7-.8-3.3-2.5-4.8C16 6 13.9 4.7 12 2Z" fill="currentColor"/></svg></span><b>POKER</b> FIELD LAB</a><a href="https://www.pokerskill.com/ko/charts/" target="_blank" rel="noreferrer">차트 출처 · Poker Skill</a></footer>
 </div>
 <script>const chartData = {
   "open": {

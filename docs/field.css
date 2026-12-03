@@ -335,12 +335,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 html { scroll-padding-top: 76px }
 body { background: var(--bg); }
-html[data-poker-view="cover"] :is(#field-app, #field-menu):not(.field-exiting),
-html[data-poker-view="menu"] :is(#field-app, #field-cover):not(.field-exiting),
-html[data-poker-view="app"] :is(#field-cover, #field-menu):not(.field-exiting) { display: none }
-:is(#field-cover, #field-menu).field-exiting {
+html[data-poker-view="cover"] :is(#field-app, #field-menu),
+html[data-poker-view="menu"] #field-app,
+html[data-poker-view="menu"] #field-cover:not(.field-exiting),
+html[data-poker-view="app"] :is(#field-cover, #field-menu) { display: none }
+#field-cover.field-exiting {
   position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: none;
 }
+#field-entry-cover {
+  position: fixed; inset: 0; z-index: 10000;
+  background: linear-gradient(180deg, var(--bar), var(--bg) 100%);
+  clip-path: inset(0 0 100% 0); pointer-events: none;
+}
+#field-entry-cover[hidden] { display: none; }
 #field-cover { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 100vh; min-height: 100svh; overflow: hidden; background: #0e1514; }
 #field-cover::after {
   content: ""; position: absolute; inset: 0; z-index: -1;

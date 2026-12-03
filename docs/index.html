@@ -447,7 +447,7 @@ summary::marker {color:var(--mint)}
   .guide-drawer {padding-inline:14px}
 }
 </style>
-<link rel="stylesheet" href="field.css?v=opening-fade">
+<link rel="stylesheet" href="field.css?v=section-entry">
 <script>
 (function () {
   const name = location.hash.slice(1);
@@ -485,6 +485,7 @@ summary::marker {color:var(--mint)}
 
   </div>
 </main>
+<div id="field-entry-cover" aria-hidden="true" hidden></div>
 <div id="field-app">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap top-inner">
@@ -3794,8 +3795,7 @@ function readFieldLocation(moveFocus=false) {
     finishFieldExit?.();
     if (previous === 'cover' && view === 'menu') {
       fadeFieldScreen(document.getElementById('field-cover'));
-    } else if (previous === 'menu' && ['odds', 'positions', 'ranges'].includes(targetId)) {
-      fadeFieldScreen(document.getElementById('field-menu'));
+
     }
   }
   document.documentElement.dataset.pokerView=view;
@@ -3811,7 +3811,64 @@ function readFieldLocation(moveFocus=false) {
     if(moveFocus)target?.querySelector('.section-title :is(h1,h2)')?.focus({preventScroll:true});
   }
 }
-window.addEventListener('hashchange',()=>readFieldLocation(true));
+const fieldEntryCover = document.getElementById('field-entry-cover');
+let fieldEntry;
+
+function clearFieldEntry(entry) {
+  if (fieldEntry !== entry) return;
+  fieldEntry = null;
+  fieldEntryCover.hidden = true;
+  entry.animations.forEach(animation => animation.cancel());
+}
+
+document.querySelector('#field-menu .field-options').addEventListener('click', async event => {
+  const link = event.target.closest('.field-option');
+  if (!link || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+      !fieldEntryCover.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  event.preventDefault();
+  if (fieldEntry) return;
+  finishFieldExit?.();
+  const previousHash = location.hash;
+  const destination = link.hash;
+  const entry = {animations: []};
+  fieldEntry = entry;
+  fieldEntryCover.hidden = false;
+
+  try {
+    const sweep = fieldEntryCover.animate(
+      [{clipPath: 'inset(0 0 100% 0)'}, {clipPath: 'inset(0 0 0% 0)'}],
+      {duration: 900, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'both'},
+    );
+    entry.animations.push(sweep);
+    await sweep.finished;
+    if (fieldEntry !== entry || location.hash !== previousHash) return;
+
+    history.pushState(history.state, '', destination);
+    readFieldLocation(true);
+    const section = document.getElementById(destination.slice(1));
+    const blocks = section.querySelectorAll(':scope > *, :scope > .postflop-tool > .post-input-section');
+    const elements = [document.querySelector('#field-app .top'), ...blocks]
+      .filter(element => element.getClientRects().length);
+    const entrances = elements.map((element, index) => element.animate(
+      [{opacity: 0, transform: 'translateY(-16px)'}, {opacity: 1, transform: 'translateY(0)'}],
+      {duration: 520, delay: index * 140, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both'},
+    ));
+    entry.animations.push(...entrances);
+    fieldEntryCover.hidden = true;
+    await Promise.all(entrances.map(animation => animation.finished));
+  } catch {
+    if (fieldEntry === entry && location.hash === previousHash) location.hash = destination;
+  } finally {
+    clearFieldEntry(entry);
+  }
+});
+
+window.addEventListener('hashchange', () => {
+  if (fieldEntry) clearFieldEntry(fieldEntry);
+  readFieldLocation(true);
+});
 requestAnimationFrame(()=>readFieldLocation());
 </script>
 </body>

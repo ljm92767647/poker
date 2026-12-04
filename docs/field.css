@@ -444,6 +444,7 @@ th, td { border-color: var(--line); }
 @media (hover: none) and (pointer: coarse) {
   /* Static headings receive focus when a navigation destination opens. */
   #field-menu-title:focus,
+  #guide-title:focus,
   .section-title :is(h1, h2)[tabindex="-1"]:focus { outline: none; }
 }
 @media (max-width: 620px) {

@@ -447,7 +447,7 @@ summary::marker {color:var(--mint)}
   .guide-drawer {padding-inline:14px}
 }
 </style>
-<link rel="stylesheet" href="field.css?v=section-entry">
+<link rel="stylesheet" href="field.css?v=section-align">
 <script>
 (function () {
   const name = location.hash.slice(1);
@@ -3655,6 +3655,11 @@ $('#handGuide').innerHTML=guideExamples.map(([cs,desc],i)=>`<div class="guide-ra
 const guideDrawer=$('#guideDrawer');
 const guideButton=$('#menuButton');
 guideButton.addEventListener('click',()=>{
+  const isTouch = matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const title = $('#guide-title');
+  title.toggleAttribute('autofocus', isTouch);
+  if (isTouch) title.tabIndex = -1;
+  else title.removeAttribute('tabindex');
   guideDrawer.showModal();
   guideDrawer.scrollTop=0;
   guideButton.setAttribute('aria-expanded','true');
@@ -3807,7 +3812,13 @@ function readFieldLocation(moveFocus=false) {
   const target=revealReferenceTarget(targetId);
   if(targetId==='terms'&&target)target.open=true;
   if(!moveFocus||previous!==view){
-    target?.scrollIntoView({behavior:'instant'});
+    if (target && (targetId === 'positions' || targetId === 'ranges')) {
+      const headerHeight = document.querySelector('#field-app .top').getBoundingClientRect().height;
+      const sectionTop = window.scrollY + target.getBoundingClientRect().top;
+      window.scrollTo({top: Math.ceil(sectionTop - headerHeight), behavior: 'instant'});
+    } else {
+      target?.scrollIntoView({behavior:'instant'});
+    }
     if(moveFocus)target?.querySelector('.section-title :is(h1,h2)')?.focus({preventScroll:true});
   }
 }
